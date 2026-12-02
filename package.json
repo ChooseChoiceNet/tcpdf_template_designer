@@ -1,0 +1,9 @@
+{
+  "name": "tcpdf-template-designer-assets",
+  "private": true,
+  "description": "Builds assets/ (the browser side of the designer) from js/ and @pdfjs-template/designer",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

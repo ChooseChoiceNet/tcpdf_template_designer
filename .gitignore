@@ -1,0 +1,7 @@
+vendor/
+composer.lock
+node_modules/
+.DS_Store
+.claude/
+examples/vendor/
+examples/var/

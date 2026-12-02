@@ -1,0 +1,22 @@
+{
+    "name": "choosechoicenet/tcpdf-template-designer",
+    "description": "Web GUI designer for tcpdf-template (.tcpdf) served by PHP; previews are created with TCPDF + FPDI / tcpdf-template の Web デザイナー（PHP で配信・TCPDF でプレビュー）",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["pdf", "template", "designer", "tcpdf", "fpdi", "report"],
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "choosechoicenet/tcpdf-template": "^0.1"
+    },
+    "autoload": {
+        "psr-4": { "TcpdfTemplate\\Designer\\": "src/" }
+    },
+    "config": {
+        "platform": { "php": "8.3.37" },
+        "sort-packages": true
+    },
+    "archive": {
+        "exclude": ["/js", "/node_modules", "/vendor", "/build.mjs", "/package.json", "/package-lock.json"]
+    }
+}

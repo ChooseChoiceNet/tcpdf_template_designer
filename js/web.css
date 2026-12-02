@@ -1,0 +1,109 @@
+html,
+body,
+#tcpdf-designer {
+  height: 100%;
+  margin: 0;
+}
+#tcpdf-designer {
+  display: flex;
+  flex-direction: column;
+}
+.pjd-root.is-web {
+  border: none;
+  border-radius: 0;
+}
+.tpd-loading {
+  padding: 24px;
+  color: #7a6d82;
+  font-family: system-ui, sans-serif;
+}
+.tpd-banner {
+  padding: 6px 12px;
+  background: #fdecee;
+  color: #c4314b;
+  font: 13px system-ui, sans-serif;
+}
+.tpd-back {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(40, 20, 60, 0.35);
+  font: 14px system-ui, sans-serif;
+}
+.tpd-dialog {
+  width: min(520px, 92vw);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  background: #fff;
+  color: #2b2230;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(40, 20, 60, 0.3);
+}
+.tpd-dialog h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.tpd-dialog h4 {
+  margin: 8px 0 6px;
+  font-size: 13px;
+  color: #7a6d82;
+}
+.tpd-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #e3d6ea;
+  border-radius: 6px;
+  min-height: 80px;
+}
+.tpd-files button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 1px solid #f1e3f7;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tpd-files button:hover {
+  background: #f1e3f7;
+}
+.tpd-files small,
+.tpd-note {
+  color: #7a6d82;
+}
+.tpd-note {
+  padding: 8px 10px;
+}
+.tpd-error {
+  color: #c4314b;
+}
+.tpd-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tpd-actions button {
+  padding: 6px 12px;
+  border: 1px solid #e3d6ea;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.tpd-actions button:hover {
+  border-color: #7d4b9f;
+}
+.tpd-spacer {
+  flex: 1;
+}
