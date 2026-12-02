@@ -36962,7 +36962,7 @@ function eF({ value: e, onChange: t }) {
 		children: [
 			/* @__PURE__ */ (0, X.jsx)(GP, {
 				value: e.width,
-				step: .25,
+				step: .1,
 				min: 0,
 				onChange: (n) => t({
 					...e,
@@ -37022,7 +37022,7 @@ function nF({ value: e, onChange: t }) {
 				className: "pjd-inline",
 				children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 					value: r.size,
-					step: .5,
+					step: .1,
 					min: 1,
 					onChange: (e) => i({ size: e }),
 					suffix: "pt"
@@ -37171,7 +37171,7 @@ function aF({ value: e, onChange: t, padding: n = !0 }) {
 				className: "pjd-inline",
 				children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 					value: i.padding,
-					step: .5,
+					step: .1,
 					min: 0,
 					onChange: (e) => t({
 						...i,
@@ -37438,7 +37438,7 @@ function fF({ value: e, onChange: t, body: n }) {
 				children: /* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.inset ?? .5,
 					min: 0,
-					step: .5,
+					step: .1,
 					onChange: (e) => a({ inset: e }),
 					suffix: "mm"
 				})
@@ -37456,13 +37456,13 @@ function pF({ value: e, set: t }) {
 				children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.w ?? 10,
 					min: .5,
-					step: .5,
+					step: .1,
 					onChange: (e) => t({ w: e }),
 					suffix: "mm"
 				}), /* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.h ?? 10,
 					min: .5,
-					step: .5,
+					step: .1,
 					onChange: (e) => t({ h: e }),
 					suffix: "mm"
 				})]
@@ -37506,12 +37506,12 @@ function pF({ value: e, set: t }) {
 				className: "pjd-inline",
 				children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.dx ?? 0,
-					step: .5,
+					step: .1,
 					onChange: (e) => t({ dx: e || void 0 }),
 					suffix: "mm"
 				}), /* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.dy ?? 0,
-					step: .5,
+					step: .1,
 					onChange: (e) => t({ dy: e || void 0 }),
 					suffix: "mm"
 				})]
@@ -37536,7 +37536,7 @@ function pF({ value: e, set: t }) {
 			children: /* @__PURE__ */ (0, X.jsx)(GP, {
 				value: e.gap ?? 1,
 				min: 0,
-				step: .5,
+				step: .1,
 				onChange: (e) => t({ gap: e }),
 				suffix: "mm"
 			})
@@ -37656,7 +37656,7 @@ function vF({ section: e, design: t, onSelect: n, onChange: r }) {
 				children: /* @__PURE__ */ (0, X.jsx)(GP, {
 					value: e.height,
 					min: u,
-					step: 1,
+					step: .1,
 					onChange: (e) => o({ height: Math.max(u, e) }),
 					suffix: "mm"
 				})
@@ -37746,13 +37746,13 @@ function yF({ part: e, section: t, design: n, selection: r, onSelect: i, onChang
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 							value: e.x,
 							min: 0,
-							step: .5,
+							step: .1,
 							onChange: (t) => o(he(e, t, e.y)),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)(GP, {
 							value: e.y,
 							min: 0,
-							step: .5,
+							step: .1,
 							onChange: (t) => o(he(e, e.x, t)),
 							suffix: "mm"
 						})]
@@ -37773,13 +37773,13 @@ function yF({ part: e, section: t, design: n, selection: r, onSelect: i, onChang
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 							value: e.w,
 							min: .5,
-							step: .5,
+							step: .1,
 							onChange: (e) => l({ w: e }),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)(GP, {
 							value: e.h,
 							min: .5,
-							step: .5,
+							step: .1,
 							onChange: (e) => l({ h: e }),
 							suffix: "mm"
 						})]
@@ -38167,7 +38167,7 @@ function bF({ p: e, set: t, section: n, multi: r }) {
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 							value: e.radius,
 							min: 0,
-							step: .5,
+							step: .1,
 							onChange: (e) => t({ radius: e }),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)("button", {
@@ -38238,13 +38238,13 @@ function xF({ p: e, set: t, section: n, multi: r }) {
 							className: "pjd-inline",
 							children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 								value: e[t].x,
-								step: .5,
+								step: .1,
 								min: 0,
 								onChange: (e) => c(t, { x: e }),
 								suffix: "mm"
 							}), /* @__PURE__ */ (0, X.jsx)(GP, {
 								value: e[t].y,
-								step: .5,
+								step: .1,
 								min: 0,
 								onChange: (e) => c(t, { y: e }),
 								suffix: "mm"
@@ -38258,7 +38258,7 @@ function xF({ p: e, set: t, section: n, multi: r }) {
 						className: "pjd-inline",
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 							value: s.length,
-							step: 1,
+							step: .1,
 							min: 0,
 							onChange: (n) => t(I(e, n, s.angle)),
 							suffix: "mm"
@@ -38436,7 +38436,7 @@ function SF({ t: e, selection: t, onSelect: n, set: r }) {
 					children: /* @__PURE__ */ (0, X.jsx)(GP, {
 						value: e.rowSize,
 						min: 2,
-						step: .5,
+						step: .1,
 						onChange: (e) => u({ rowSize: e }),
 						suffix: "mm"
 					})
@@ -38487,7 +38487,7 @@ function SF({ t: e, selection: t, onSelect: n, set: r }) {
 							/* @__PURE__ */ (0, X.jsx)(GP, {
 								value: t.size,
 								min: 3,
-								step: 1,
+								step: .1,
 								onChange: (e) => m(n, { size: e }),
 								suffix: "mm"
 							}),
@@ -38547,7 +38547,7 @@ function SF({ t: e, selection: t, onSelect: n, set: r }) {
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 							value: t.size,
 							min: 2,
-							step: .5,
+							step: .1,
 							onChange: (t) => g(e, h(e).map((e, r) => r === n ? {
 								...e,
 								size: t
@@ -39006,13 +39006,13 @@ function OF({ parts: e, section: t, design: n, selection: r, onSelect: i, onChan
 							children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 								value: p.x,
 								min: 0,
-								step: .5,
+								step: .1,
 								onChange: (e) => h((t) => he(t, e, t.y)),
 								suffix: "mm"
 							}), /* @__PURE__ */ (0, X.jsx)(GP, {
 								value: p.y,
 								min: 0,
-								step: .5,
+								step: .1,
 								onChange: (e) => h((t) => he(t, t.x, e)),
 								suffix: "mm"
 							})]
@@ -39025,7 +39025,7 @@ function OF({ parts: e, section: t, design: n, selection: r, onSelect: i, onChan
 							children: [/* @__PURE__ */ (0, X.jsx)(GP, {
 								value: p.w,
 								min: .5,
-								step: .5,
+								step: .1,
 								onChange: (e) => h((t) => ({
 									...t,
 									w: e
@@ -39034,7 +39034,7 @@ function OF({ parts: e, section: t, design: n, selection: r, onSelect: i, onChan
 							}), /* @__PURE__ */ (0, X.jsx)(GP, {
 								value: p.h,
 								min: .5,
-								step: .5,
+								step: .1,
 								onChange: (e) => h((t) => ({
 									...t,
 									h: e
@@ -56419,11 +56419,13 @@ function aH({ design: e, onChange: t, backgroundPages: n = null }) {
 					children: /* @__PURE__ */ (0, X.jsxs)("span", {
 						className: "pjd-inline",
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.width,
 							min: 20,
 							onChange: (e) => a({ width: e }),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.height,
 							min: 20,
 							onChange: (e) => a({ height: e }),
@@ -56451,11 +56453,13 @@ function aH({ design: e, onChange: t, backgroundPages: n = null }) {
 					children: /* @__PURE__ */ (0, X.jsxs)("span", {
 						className: "pjd-inline",
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.margin.top,
 							min: 0,
 							onChange: (e) => o("top", e),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.margin.bottom,
 							min: 0,
 							onChange: (e) => o("bottom", e),
@@ -56467,11 +56471,13 @@ function aH({ design: e, onChange: t, backgroundPages: n = null }) {
 					children: /* @__PURE__ */ (0, X.jsxs)("span", {
 						className: "pjd-inline",
 						children: [/* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.margin.left,
 							min: 0,
 							onChange: (e) => o("left", e),
 							suffix: "mm"
 						}), /* @__PURE__ */ (0, X.jsx)(GP, {
+							step: .1,
 							value: i.margin.right,
 							min: 0,
 							onChange: (e) => o("right", e),
