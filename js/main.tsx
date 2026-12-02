@@ -4,7 +4,7 @@
  * previews are created on the server with TCPDF + FPDI, and templates can be opened / saved in the server's templateDir.
  */
 import { parseDesign, type BuiltinFontKey, type FontSet, type TemplateDesign } from '@pdfjs-template/core'
-import { PdfTemplateDesigner, type DesignerHost, type Locale } from '@pdfjs-template/designer'
+import { loadLocaleChoice, PdfTemplateDesigner, type DesignerHost, type Locale } from '@pdfjs-template/designer'
 import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './web.css'
@@ -17,6 +17,8 @@ interface Boot {
 
 interface Config {
   locale: Locale
+  /** The language was given (option or ?lang=): no language toggle */
+  localeFixed: boolean
   fileExtension: string
   serverTemplates: boolean
   allowSave: boolean
@@ -118,7 +120,7 @@ function setCurrentFile(name: string | null) {
 type OpenRequest = { accept: string; resolve: (v: { name: string; text: string } | null) => void }
 let requestOpen: ((r: OpenRequest) => void) | null = null
 
-function createHost(cfg: Config, M: (typeof MESSAGES)['ja']): DesignerHost {
+function createHost(cfg: Config, msg: { current: (typeof MESSAGES)['ja'] }): DesignerHost {
   let fonts: Promise<FontSet> | null = null
   const fontBytes = async (params: Record<string, string>) => {
     const res = await fetch(url({ action: 'font', ...params }), { credentials: 'same-origin' })
@@ -141,7 +143,7 @@ function createHost(cfg: Config, M: (typeof MESSAGES)['ja']): DesignerHost {
     async saveFile(fileName, data, mime) {
       const isTemplate = typeof data === 'string' && mime === 'application/json' && fileName.endsWith(cfg.fileExtension)
       if (isTemplate && cfg.allowSave) {
-        const name = window.prompt(M.saveAs, currentFile ?? fileName)
+        const name = window.prompt(msg.current.saveAs, currentFile ?? fileName)
         if (name) {
           const file = /\.(tcpdf|pdfjs)$/i.test(name) ? name : name + cfg.fileExtension
           const res = await fetch(url({ action: 'save', file }), {
@@ -192,7 +194,7 @@ function createHost(cfg: Config, M: (typeof MESSAGES)['ja']): DesignerHost {
         headers: { ...HEADERS, 'Content-Type': 'application/json' },
         body: JSON.stringify({ design, data }),
       })
-      if (!res.ok) throw new Error(`${M.renderFailed}: ${await errorText(res)}`)
+      if (!res.ok) throw new Error(`${msg.current.renderFailed}: ${await errorText(res)}`)
       return new Uint8Array(await res.arrayBuffer())
     },
   }
@@ -290,8 +292,16 @@ function App() {
     }
   }, [])
 
-  const M = MESSAGES[cfg?.locale ?? (document.documentElement.lang === 'en' ? 'en' : 'ja')]
-  const host = useMemo(() => (cfg ? createHost(cfg, M) : null), [cfg])
+  // Without a fixed language the designer shows a toggle; its last choice wins over the server's guess
+  const [chosen, setChosen] = useState<Locale | null>(() => loadLocaleChoice())
+  const locale: Locale = cfg ? (cfg.localeFixed ? cfg.locale : (chosen ?? cfg.locale)) : document.documentElement.lang === 'en' ? 'en' : 'ja'
+  const M = MESSAGES[locale]
+  const msg = useMemo(() => ({ current: M }), [])
+  msg.current = M
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+  const host = useMemo(() => (cfg ? createHost(cfg, msg) : null), [cfg])
 
   if (!cfg || !host || !initial) return <div className="tpd-loading">{initial?.error ? `${M.failed}: ${initial.error}` : M.loading}</div>
   return (
@@ -300,7 +310,9 @@ function App() {
       <PdfTemplateDesigner
         host={host}
         initialDesign={initial.design}
-        locale={cfg.locale}
+        locale={cfg.localeFixed ? cfg.locale : undefined}
+        defaultLocale={cfg.locale}
+        onLocaleChange={setChosen}
         fileExtension={cfg.fileExtension}
         className="is-web"
         style={{ flex: 1, minHeight: 0 }}

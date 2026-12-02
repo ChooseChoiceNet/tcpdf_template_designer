@@ -66,7 +66,8 @@ final class DesignerApp
      *  - fonts:         font files, the same as Renderer's `fonts` option (also shown on the canvas)
      *  - fontCacheDir:  where TCPDF fonts converted from TrueType files are kept
      *  - assetsUrl:     URL of a published copy of the assets folder (default: served through this script)
-     *  - locale:        'ja' / 'en' (default: ?lang=, then the browser's Accept-Language)
+     *  - locale:        'ja' / 'en'. With it (or ?lang=) the designer stays in that language; without both, the
+     *                   toolbar shows a language toggle that starts in the browser's Accept-Language
      *  - authorize:     callable(string $action): bool, called before every request (return false → 403)
      *  - renderOptions: other Renderer options for previews (e.g. pdfVersion)
      */
@@ -230,6 +231,7 @@ final class DesignerApp
         }
         return [
             'locale' => $this->locale(),
+            'localeFixed' => ($_GET['lang'] ?? $this->o['locale'] ?? null) !== null,
             'fileExtension' => $this->o['fileExtension'],
             'serverTemplates' => $this->templateDir() !== null,
             'allowSave' => $this->templateDir() !== null && $this->o['allowSave'],

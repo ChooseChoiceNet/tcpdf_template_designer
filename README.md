@@ -47,7 +47,7 @@ session_start();
 ]))->run();
 ```
 
-ブラウザで `designer.php` を開くとデザイナーが表示されます。`designer.php?file=invoice.tcpdf` でサーバーのテンプレートを直接開けます。`?lang=en` で英語表示（既定はブラウザの言語）。
+ブラウザで `designer.php` を開くとデザイナーが表示されます。`designer.php?file=invoice.tcpdf` でサーバーのテンプレートを直接開けます。`?lang=en` / `?lang=ja` でその言語に固定（指定がなければツールバーの切り替えトグルで選べる。最初はブラウザの言語）。
 
 作ったテンプレートからの PDF 出力は [tcpdf-template](https://github.com/ChooseChoiceNet/tcpdf_template_core) で行います。
 
@@ -66,7 +66,7 @@ $t->setValues($values)->output('invoice.pdf', 'I', ['fonts' => $fonts, 'fontCach
 | `fontCacheDir` | 一時フォルダー | TCPDF 用に変換したフォントの置き場所 |
 | `authorize` | `null` | `fn (string $action): bool`。全リクエストの前に呼ばれ、`false` なら 403 |
 | `assetsUrl` | `null` | `assets/` を公開フォルダーにコピーした場合の URL（既定は PHP 経由で配信。キャッシュは 1 年） |
-| `locale` | ブラウザの言語 | `ja` / `en` |
+| `locale` | `null` | `ja` / `en`。指定すると（または URL の `?lang=`）その言語で表示し、言語の切り替えトグルは出さない。指定がなければツールバーにトグルを出す（最初はブラウザの言語。切り替えた言語はブラウザに記憶） |
 | `title` | `TCPDF Template Designer` | ページのタイトル |
 | `fileExtension` | `.tcpdf` | 保存する拡張子 |
 | `renderOptions` | `[]` | プレビュー時の `Renderer` のその他のオプション |
