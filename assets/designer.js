@@ -52555,11 +52555,10 @@ var nW, rW = o((() => {
 		"{name} を開きました": "Opened {name}",
 		"PDF から作成": "From PDF",
 		"PDF を読み込み、文字・表・線・図形をパーツに分解します（パーツにできない部分は画像になります）": "Reads a PDF and breaks it down into text, tables, lines and shapes (whatever cannot become a part becomes an image)",
-		"編集中のテンプレートを破棄して、PDF からテンプレートを作りますか？": "Discard the template being edited and create one from a PDF?",
 		"PDF を解析しています…": "Analyzing the PDF…",
 		"読み込むページの番号（1〜{n}）": "Page to read (1–{n})",
 		読み込みをやめました: "Import canceled",
-		"{name} を読み込みました（文字 {labels}・表 {tables}・図形 {shapes}・線 {lines}・画像 {images}）": "Read {name} ({labels} texts, {tables} tables, {shapes} shapes, {lines} lines, {images} images)",
+		"{name} を読み込みました（文字 {labels}・表 {tables}・図形 {shapes}・線 {lines}・画像 {images}）。元に戻すで取り消せます": "Read {name} ({labels} texts, {tables} tables, {shapes} shapes, {lines} lines, {images} images). Undo brings back the previous template",
 		"PDF を読み込めません: ": "Cannot read the PDF: ",
 		"フォントを読み込めません: ": "Cannot load fonts: ",
 		"フォントが見つかりません（ブラウザでフォントへのアクセスが許可されていない可能性があります）": "No fonts found (the browser may not have been allowed to access local fonts)",
@@ -59958,7 +59957,7 @@ function sJ({ host: e, initialDesign: t, onChange: n, locale: r, defaultLocale: 
 			re(h(e instanceof Error ? e.message : String(e)), !0);
 		}
 	}, xe = (0, Z.useRef)(null), [Se, I] = (0, Z.useState)(!1), R = async (t) => {
-		if (t && window.confirm(m("編集中のテンプレートを破棄して、PDF からテンプレートを作りますか？"))) {
+		if (t) {
 			I(!0), re(m("PDF を解析しています…"));
 			try {
 				e.pdfWorkerSrc && (BV.workerSrc = e.pdfWorkerSrc);
@@ -59966,12 +59965,12 @@ function sJ({ host: e, initialDesign: t, onChange: n, locale: r, defaultLocale: 
 				try {
 					let e = await i.promise, n = 1;
 					if (e.numPages > 1) {
-						let t = window.prompt(m("読み込むページの番号（1〜{n}）", { n: e.numPages }), "1");
-						if (t === null) return re(m("読み込みをやめました"));
-						n = Math.min(e.numPages, Math.max(1, Math.round(Number(t)) || 1));
+						let t = performance.now(), r = window.prompt(m("読み込むページの番号（1〜{n}）", { n: e.numPages }), "1"), i = r === null && performance.now() - t < 50;
+						if (r === null && !i) return re(m("読み込みをやめました"));
+						n = i ? 1 : Math.min(e.numPages, Math.max(1, Math.round(Number(r)) || 1));
 					}
 					let a = t.name.replace(/\.pdf$/i, "") || Me(d), { design: o, stats: s } = await r(e, n, { name: a });
-					_.reset(o), b({}), re(m("{name} を読み込みました（文字 {labels}・表 {tables}・図形 {shapes}・線 {lines}・画像 {images}）", {
+					_.set(o), b({}), re(m("{name} を読み込みました（文字 {labels}・表 {tables}・図形 {shapes}・線 {lines}・画像 {images}）。元に戻すで取り消せます", {
 						name: t.name,
 						...s
 					}));
