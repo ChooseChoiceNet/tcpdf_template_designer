@@ -31,7 +31,9 @@ require __DIR__ . '/../../vendor/autoload.php';
 ]))->run();
 ```
 
-Options: `templateDir`, `allowSave`, `fonts`, `fontCacheDir`, `authorize`, `assetsUrl`, `locale`, `title`, `fileExtension`, `renderOptions`, `maxBodyBytes`. POST requests need the header `X-Tcpdf-Designer: 1` (sent by the page). See the Japanese README for details.
+Options: `templateDir`, `allowSave`, `fonts`, `fontCacheDir`, `authorize`, `allowAnonymous`, `assetsUrl`, `locale`, `title`, `fileExtension`, `renderOptions`, `maxBodyBytes`. POST requests need the header `X-Tcpdf-Designer: 1` (sent by the page). See the Japanese README for details.
+
+Without `authorize` the templates on the server (`templateDir`) cannot be listed, opened or saved. Set `allowAnonymous` to `true` only when something else, such as the web server, checks the login.
 
 Rebuild `assets/` from the 変換 workspace with `node packages/tcpdf-template-designer/build.mjs`. `examples/` is a test site that uses the packages of this workspace through composer path repositories.
 

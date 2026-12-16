@@ -58,6 +58,7 @@ final class DesignerApp
      *   title?: string,
      *   fileExtension?: string,
      *   authorize?: ?callable,
+     *   allowAnonymous?: bool,
      *   maxBodyBytes?: int,
      *   renderOptions?: array,
      * } $options
@@ -68,7 +69,9 @@ final class DesignerApp
      *  - assetsUrl:     URL of a published copy of the assets folder (default: served through this script)
      *  - locale:        'ja' / 'en'. With it (or ?lang=) the designer stays in that language; without both, the
      *                   toolbar shows a language toggle that starts in the browser's Accept-Language
-     *  - authorize:     callable(string $action): bool, called before every request (return false → 403)
+     *  - authorize:     callable(string $action): bool, called before every request (return false → 403).
+     *                   Without it the templates on the server are not used (no list / load / save)
+     *  - allowAnonymous: use templateDir without authorize (only when something else, e.g. the web server, checks the login)
      *  - renderOptions: other Renderer options for previews (e.g. pdfVersion)
      */
     public function __construct(array $options = [])
@@ -82,6 +85,7 @@ final class DesignerApp
             'title' => 'TCPDF Template Designer',
             'fileExtension' => Template::EXTENSION,
             'authorize' => null,
+            'allowAnonymous' => false,
             'maxBodyBytes' => 32 * 1024 * 1024,
             'renderOptions' => [],
         ];
@@ -122,7 +126,9 @@ final class DesignerApp
         } catch (\InvalidArgumentException | \JsonException | \TcpdfTemplate\TemplateFormatException $e) {
             $this->error(400, $e->getMessage());
         } catch (\Throwable $e) {
-            $this->error(500, $e->getMessage());
+            // The details are only for the server's log
+            error_log('DesignerApp: ' . $e);
+            $this->error(500, 'internal error');
         }
     }
 
@@ -146,7 +152,8 @@ final class DesignerApp
     private function selfUrl(): string
     {
         $uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
-        return strtok($uri, '?') ?: ($_SERVER['SCRIPT_NAME'] ?? '');
+        // A path that starts with // (or /\) would be read as another host by the browser
+        return '/' . ltrim(strtok($uri, '?') ?: (string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
     }
 
     private function locale(): string
@@ -183,6 +190,7 @@ final class DesignerApp
         header('Cache-Control: no-store');
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: same-origin');
+        header('X-Frame-Options: SAMEORIGIN');
         $json = json_encode($boot, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         echo <<<HTML
         <!DOCTYPE html>
@@ -237,7 +245,8 @@ final class DesignerApp
             'allowSave' => $this->templateDir() !== null && $this->o['allowSave'],
             'fonts' => $builtin,
             'customFonts' => array_keys(array_filter((array) ($fonts['custom'] ?? []), 'is_array')),
-            'versions' => [
+            // Versions help attackers, so they are shown only behind a login
+            'versions' => $this->o['authorize'] === null ? new \stdClass() : [
                 'designer' => self::VERSION,
                 'tcpdf' => \TCPDF_STATIC::getTCPDFVersion(),
                 'fpdi' => \setasign\Fpdi\Tcpdf\Fpdi::VERSION,
@@ -271,7 +280,7 @@ final class DesignerApp
     {
         $raw = file_get_contents('php://input', false, null, 0, $this->o['maxBodyBytes'] + 1);
         if ($raw === false || strlen($raw) > $this->o['maxBodyBytes']) {
-            throw new \RuntimeException('request too large');
+            throw new \InvalidArgumentException('request too large');
         }
         $v = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
         return is_array($v) ? $v : [];
@@ -299,6 +308,9 @@ final class DesignerApp
 
     private function templateDir(): ?string
     {
+        if ($this->o['authorize'] === null && !$this->o['allowAnonymous']) {
+            return null;
+        }
         $d = $this->o['templateDir'];
         return is_string($d) && is_dir($d) ? (realpath($d) ?: null) : null;
     }
@@ -306,7 +318,7 @@ final class DesignerApp
     /** A template file name in templateDir (no folders; .tcpdf / .pdfjs / .json) */
     private function templatePath(string $file): string
     {
-        $dir = $this->templateDir() ?? throw new \RuntimeException('templateDir is not set');
+        $dir = $this->templateDir() ?? throw new \InvalidArgumentException('templates on the server are not available (set templateDir and authorize)');
         $name = basename(str_replace('\\', '/', $file));
         if ($name === '' || $name[0] === '.' || !preg_match('/\.(tcpdf|pdfjs|json)$/i', $name) || preg_match('/[\x00-\x1f]/', $name)) {
             throw new \InvalidArgumentException('invalid file name');

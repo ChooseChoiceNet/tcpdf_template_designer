@@ -60,11 +60,12 @@ $t->setValues($values)->output('invoice.pdf', 'I', ['fonts' => $fonts, 'fontCach
 
 | キー | 既定 | 説明 |
 | --- | --- | --- |
-| `templateDir` | `null` | サーバーで開く / 保存するテンプレートのフォルダー（`.tcpdf` / `.pdfjs`）。サブフォルダーは使わない |
+| `templateDir` | `null` | サーバーで開く / 保存するテンプレートのフォルダー（`.tcpdf` / `.pdfjs`）。サブフォルダーは使わない。**`authorize` がないと使われない** |
 | `allowSave` | `templateDir` があれば `true` | サーバーへの保存を許可する |
 | `fonts` | `[]` | `tcpdf-template` と同じ形式。画面の表示にも使う。`custom` に入れたフォントはデザイナーのフォント一覧に出る |
 | `fontCacheDir` | 一時フォルダー | TCPDF 用に変換したフォントの置き場所 |
-| `authorize` | `null` | `fn (string $action): bool`。全リクエストの前に呼ばれ、`false` なら 403 |
+| `authorize` | `null` | `fn (string $action): bool`。全リクエストの前に呼ばれ、`false` なら 403。ないときは、サーバーのテンプレートの一覧・読み込み・保存を使えない |
+| `allowAnonymous` | `false` | `authorize` なしで `templateDir` を使う。Web サーバー側（Basic 認証など）でログインを確かめている場合だけ `true` にする |
 | `assetsUrl` | `null` | `assets/` を公開フォルダーにコピーした場合の URL（既定は PHP 経由で配信。キャッシュは 1 年） |
 | `locale` | `null` | `ja` / `en`。指定すると（または URL の `?lang=`）その言語で表示し、言語の切り替えトグルは出さない。指定がなければツールバーにトグルを出す（最初はブラウザの言語。切り替えた言語はブラウザに記憶） |
 | `title` | `TCPDF Template Designer` | ページのタイトル |

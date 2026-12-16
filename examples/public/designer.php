@@ -17,5 +17,6 @@ $fonts = __DIR__ . '/../fonts';
         'mincho' => "$fonts/BIZUDPMincho-Regular.ttf",
     ], 'is_file'),
     'fontCacheDir' => __DIR__ . '/../var/fonts',
-    // 'authorize' => fn (string $action): bool => isset($_SESSION['admin']),
+    // Required for templateDir. Replace it with your own login check, e.g. isset($_SESSION['admin'])
+    'authorize' => fn (string $action): bool => in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true),
 ]))->run();
