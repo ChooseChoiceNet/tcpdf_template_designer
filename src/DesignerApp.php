@@ -34,7 +34,7 @@ use TcpdfTemplate\Template;
  */
 final class DesignerApp
 {
-    public const VERSION = '0.1.2';
+    public const VERSION = '0.1.3';
 
     private const MIME = [
         'js' => 'text/javascript; charset=utf-8',
